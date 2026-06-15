@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cozy Cup — кофейня</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brown:   #3e2723;
+      --mocha:   #6d4c41;
+      --latte:   #a1887f;
+      --cream:   #f5f0e8;
+      --beige:   #ede0d4;
+      --white:   #ffffff;
+      --text:    #2c1810;
+      --gray:    #857a73;
+      --radius:  12px;
+      --shadow:  0 4px 24px rgba(62,39,35,.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+    img { display: block; width: 100%; object-fit: cover; }
+
+    /* ── Nav (T816) ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(62, 39, 35, .92);
+      backdrop-filter: blur(8px);
+      transition: padding .3s;
+    }
+
+    nav.scrolled { padding: 12px 48px; }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--cream);
+      text-decoration: none;
+      letter-spacing: .04em;
+    }
+
+    .nav-logo span { color: var(--latte); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--beige);
+      text-decoration: none;
+      font-size: .9rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--latte); }
+
+    /* ── Hero ── */
+    #home {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(.45);
+      transform: scale(1.04);
+      animation: zoomin 8s ease forwards;
+    }
+
+    @keyframes zoomin {
+      from { transform: scale(1.04); }
+      to   { transform: scale(1); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      padding: 0 24px;
+      animation: fadein .9s ease both;
+    }
+
+    @keyframes fadein {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-label {
+      display: inline-block;
+      font-size: .75rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--latte);
+      margin-bottom: 18px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.75);
+      margin-bottom: 36px;
+      font-weight: 300;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 36px;
+      background: var(--mocha);
+      color: var(--white);
+      text-decoration: none;
+      border-radius: 50px;
+      font-size: .9rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: background .2s, transform .2s;
+    }
+
+    .btn:hover { background: var(--brown); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--white);
+      margin-left: 12px;
+    }
+
+    .btn-outline:hover { background: var(--white); color: var(--brown); }
+
+    /* ── Section common ── */
+    section { padding: 96px 48px; }
+
+    .section-label {
+      display: block;
+      font-size: .75rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--latte);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      margin-bottom: 16px;
+      color: var(--brown);
+    }
+
+    .section-subtitle {
+      color: var(--gray);
+      font-size: 1rem;
+      font-weight: 300;
+      max-width: 520px;
+      margin-bottom: 56px;
+    }
+
+    .section-head { text-align: center; }
+    .section-head .section-subtitle { margin-left: auto; margin-right: auto; }
+
+    /* ── Menu (T396) ── */
+    #menu { background: var(--white); }
+
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 8px 24px;
+      border: 2px solid var(--beige);
+      background: transparent;
+      border-radius: 50px;
+      font-family: 'Lato', sans-serif;
+      font-size: .85rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      color: var(--gray);
+      transition: all .2s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--brown);
+      border-color: var(--brown);
+      color: var(--white);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 28px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--cream);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(62,39,35,.18); }
+
+    .card-img { height: 220px; }
+
+    .card-body { padding: 20px 22px 24px; }
+
+    .card-tag {
+      font-size: .7rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--latte);
+      margin-bottom: 6px;
+    }
+
+    .card-body h3 { font-size: 1.15rem; margin-bottom: 8px; }
+
+    .card-body p { font-size: .88rem; color: var(--gray); margin-bottom: 16px; line-height: 1.5; }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .price { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--brown); }
+
+    .add-btn {
+      width: 36px; height: 36px;
+      background: var(--mocha);
+      border: none;
+      border-radius: 50%;
+      color: var(--white);
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background .2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .add-btn:hover { background: var(--brown); }
+
+    .menu-item { transition: opacity .3s, transform .3s; }
+    .menu-item.hidden { display: none; }
+
+    /* ── Team ── */
+    #team { background: var(--cream); }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 28px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .team-card {
+      text-align: center;
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .25s;
+    }
+
+    .team-card:hover { transform: translateY(-4px); }
+
+    .team-card .card-img { height: 260px; }
+
+    .team-info { padding: 20px 16px 22px; }
+
+    .team-info h3 { font-size: 1.1rem; margin-bottom: 4px; }
+
+    .team-role {
+      font-size: .8rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--latte);
+      margin-bottom: 12px;
+    }
+
+    .team-info p { font-size: .85rem; color: var(--gray); }
+
+    /* ── Contacts + Map (T390) ── */
+    #contacts { background: var(--brown); color: var(--cream); padding-bottom: 0; }
+
+    #contacts .section-title { color: var(--cream); }
+    #contacts .section-label { color: var(--latte); }
+    #contacts .section-subtitle { color: rgba(245,240,232,.65); }
+
+    .contacts-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 56px;
+      max-width: 1100px;
+      margin: 0 auto 0;
+      align-items: start;
+    }
+
+    .contact-items { display: flex; flex-direction: column; gap: 32px; }
+
+    .contact-item { display: flex; gap: 18px; align-items: flex-start; }
+
+    .contact-icon {
+      width: 48px; height: 48px;
+      background: rgba(255,255,255,.1);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item h4 {
+      font-family: 'Lato', sans-serif;
+      font-size: .75rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--latte);
+      margin-bottom: 4px;
+    }
+
+    .contact-item p { font-size: .95rem; color: var(--beige); line-height: 1.6; }
+
+    .map-wrap {
+      border-radius: var(--radius) var(--radius) 0 0;
+      overflow: hidden;
+      height: 420px;
+      margin-top: -16px;
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: #1a0f0d;
+      color: rgba(245,240,232,.45);
+      text-align: center;
+      padding: 24px 48px;
+      font-size: .8rem;
+      letter-spacing: .06em;
+    }
+
+    footer a { color: var(--latte); text-decoration: none; }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      section { padding: 72px 24px; }
+      .contacts-layout { grid-template-columns: 1fr; gap: 40px; }
+      .map-wrap { height: 300px; border-radius: var(--radius); margin-top: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero-content h1 { font-size: 2.2rem; }
+      .btn-outline { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Nav (T816) ── -->
+  <nav id="navbar">
+    <a href="#home" class="nav-logo">Cozy <span>Cup</span></a>
+    <ul class="nav-links">
+      <li><a href="#home">Главная</a></li>
+      <li><a href="#menu">Меню</a></li>
+      <li><a href="#team">Команда</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <span class="hero-label">Добро пожаловать в Cozy Cup</span>
+      <h1>Каждый глоток —<br>маленькое счастье</h1>
+      <p>Свежеобжаренный кофе, домашняя выпечка и атмосфера,<br>в которой хочется остаться подольше.</p>
+      <a href="#menu" class="btn">Смотреть меню</a>
+      <a href="#contacts" class="btn btn-outline">Как добраться</a>
+    </div>
+  </section>
+
+  <!-- ── Menu (T396) ── -->
+  <section id="menu">
+    <div class="section-head reveal">
+      <span class="section-label">Что мы готовим</span>
+      <h2 class="section-title">Наше меню</h2>
+      <p class="section-subtitle">Используем зерна прямой обжарки из Эфиопии, Колумбии и Бразилии. Молоко — фермерское.</p>
+    </div>
+
+    <div class="menu-tabs reveal">
+      <button class="tab-btn active" data-filter="all">Всё</button>
+      <button class="tab-btn" data-filter="coffee">Кофе</button>
+      <button class="tab-btn" data-filter="tea">Чай</button>
+      <button class="tab-btn" data-filter="food">Еда</button>
+    </div>
+
+    <div class="cards-grid">
+
+      <div class="card menu-item" data-cat="coffee">
+        <img class="card-img" src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=75" alt="Эспрессо" />
+        <div class="card-body">
+          <div class="card-tag">Кофе</div>
+          <h3>Эспрессо</h3>
+          <p>Концентрированный, насыщенный — классика в 30 мл.</p>
+          <div class="card-footer">
+            <span class="price">120 ₽</span>
+            <button class="add-btn" aria-label="Добавить">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card menu-item" data-cat="coffee">
+        <img class="card-img" src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=75" alt="Флэт уайт" />
+        <div class="card-body">
+          <div class="card-tag">Кофе</div>
+          <h3>Флэт уайт</h3>
+          <p>Двойной ристретто с нежным бархатным молоком.</p>
+          <div class="card-footer">
+            <span class="price">220 ₽</span>
+            <button class="add-btn" aria-label="Добавить">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card menu-item" data-cat="coffee">
+        <img class="card-img" src="https://images.unsplash.com/photo-1561882468-9110e03e0f78?w=600&q=75" alt="Капучино" />
+        <div class="card-body">
+          <div class="card-tag">Кофе</div>
+          <h3>Капучино</h3>
+          <p>Идеальный баланс эспрессо, пара и молочной пены.</p>
+          <div class="card-footer">
+            <span class="price">200 ₽</span>
+            <button class="add-btn" aria-label="Добавить">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card menu-item" data-cat="coffee">
+        <img class="card-img" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=75" alt="Латте" />
+        <div class="card-body">
+          <div class="card-tag">Кофе</div>
+          <h3>Латте</h3>
+          <p>Мягкий и кремовый — идеален для утреннего ритуала.</p>
+          <div class="card-footer">
+            <span class="price">230 ₽</span>
+            <button class="add-btn" aria-label="Добавить">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card menu-item" data-cat="tea">
+        <img class="card-img" src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=75" alt="Матча латте" />
+        <div class="card-body">
+          <div class="card-tag">Чай</div>
+          <h3>Матча латте</h3>
+          <p>Японский церемониальный матча + овсяное молоко.</p>
+          <div class="card-footer">
+            <span class="price">260 ₽</span>
+            <button class="add-btn" aria-label="Добавить">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card menu-item" data-cat="tea">
+        <img class="card-img" src="https://images.unsplash.com/photo-1588315029754-2dd089d39a1a?w=600&q=75" alt="Чай с мятой" />
+        <div class="card-body">
+          <div class="card-tag">Чай</div>
+          <h3>Мятный чай</h3>
+          <p>Свежая мята, мёд и лимон — успокаивает и бодрит.</p>
+          <div class="card-footer">
+            <span class="price">180 ₽</span>
+            <button class="add-btn" aria-label="Добавить">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card menu-item" data-cat="food">
+        <img class="card-img" src="https://images.unsplash.com/photo-1549931319-a545dcf3bc7b?w=600&q=75" alt="Круассан" />
+        <div class="card-body">
+          <div class="card-tag">Еда</div>
+          <h3>Круассан</h3>
+          <p>Слоёный, масляный, только из печи — каждое утро.</p>
+          <div class="card-footer">
+            <span class="price">160 ₽</span>
+            <button class="add-btn" aria-label="Добавить">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card menu-item" data-cat="food">
+        <img class="card-img" src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=600&q=75" alt="Чизкейк" />
+        <div class="card-body">
+          <div class="card-tag">Еда</div>
+          <h3>Чизкейк Нью-Йорк</h3>
+          <p>Классический сливочный чизкейк с ягодным соусом.</p>
+          <div class="card-footer">
+            <span class="price">290 ₽</span>
+            <button class="add-btn" aria-label="Добавить">+</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Team ── -->
+  <section id="team">
+    <div class="section-head reveal">
+      <span class="section-label">Люди за стойкой</span>
+      <h2 class="section-title">Наша команда</h2>
+      <p class="section-subtitle">Каждый из нас влюблён в кофе. Именно поэтому каждая чашка получается особенной.</p>
+    </div>
+
+    <div class="team-grid">
+
+      <div class="team-card reveal">
+        <img class="card-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=75" alt="Алексей Морозов" />
+        <div class="team-info">
+          <h3>Алексей Морозов</h3>
+          <div class="team-role">Head Barista</div>
+          <p>Чемпион региональных соревнований по латте-арт 2022 года. Обучался в Копенгагене.</p>
+        </div>
+      </div>
+
+      <div class="team-card reveal">
+        <img class="card-img" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=75" alt="Мария Соколова" />
+        <div class="team-info">
+          <h3>Мария Соколова</h3>
+          <div class="team-role">Кондитер</div>
+          <p>Выпускница французской кулинарной школы. Создаёт выпечку, которую хочется фотографировать.</p>
+        </div>
+      </div>
+
+      <div class="team-card reveal">
+        <img class="card-img" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=75" alt="Дмитрий Климов" />
+        <div class="team-info">
+          <h3>Дмитрий Климов</h3>
+          <div class="team-role">Бариста</div>
+          <p>Мастер альтернативного заваривания. Пурить, сифон, аэропресс — всё в его руках.</p>
+        </div>
+      </div>
+
+      <div class="team-card reveal">
+        <img class="card-img" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=75" alt="Анна Белова" />
+        <div class="team-info">
+          <h3>Анна Белова</h3>
+          <div class="team-role">Управляющая</div>
+          <p>Следит за тем, чтобы каждый гость чувствовал себя как дома. Знает постоянных гостей по именам.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Contacts + Map (T390) ── -->
+  <section id="contacts">
+    <div class="section-head reveal" style="margin-bottom:56px;">
+      <span class="section-label">Найти нас</span>
+      <h2 class="section-title">Контакты</h2>
+      <p class="section-subtitle">Ждём вас каждый день — приходите за утренним кофе или уютным вечером.</p>
+    </div>
+
+    <div class="contacts-layout">
+      <div class="contact-items reveal">
+
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Адрес</h4>
+            <p>ул. Большая Дмитровка, 15<br>Москва, 125009</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <h4>Часы работы</h4>
+            <p>Пн–Пт: 08:00 – 21:00<br>Сб–Вс: 09:00 – 22:00</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Телефон</h4>
+            <p><a href="tel:+74951234567" style="color:var(--beige)">+7 (495) 123-45-67</a></p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <p><a href="mailto:hello@cozycup.ru" style="color:var(--beige)">hello@cozycup.ru</a></p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div>
+            <h4>Социальные сети</h4>
+            <p>
+              <a href="#" style="color:var(--latte)">Instagram</a> &nbsp;·&nbsp;
+              <a href="#" style="color:var(--latte)">VK</a> &nbsp;·&nbsp;
+              <a href="#" style="color:var(--latte)">Telegram</a>
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Map embed (T390) -->
+      <div class="map-wrap reveal">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2244.8941959849485!2d37.61291!3d55.75888!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b54a5d0b4b2873%3A0x3e9b2d3f8b5f4a6c!2z0JHQvtC70YzRiNCw0Y8g0JTQvNC40YLRgNC-0LLQutCw!5e0!3m2!1sru!2sru!4v1700000000000"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Карта — Cozy Cup"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <p>© 2024 Cozy Cup. Все права защищены. &nbsp;·&nbsp; <a href="#home">Наверх ↑</a></p>
+  </footer>
+
+  <script>
+    // Nav shrink on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Menu tabs filter
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const menuItems = document.querySelectorAll('.menu-item');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        menuItems.forEach(item => {
+          const match = filter === 'all' || item.dataset.cat === filter;
+          item.classList.toggle('hidden', !match);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
